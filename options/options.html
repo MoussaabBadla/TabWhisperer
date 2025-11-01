@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabWhisperer Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F3E8FF 100%);
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .max-w-4xl { max-width: 56rem; margin: 0 auto; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .space-x-2 > * + * { margin-left: 0.5rem; }
+    .space-x-3 > * + * { margin-left: 0.75rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    /* Spacing */
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mr-2 { margin-right: 0.5rem; }
+    .mr-3 { margin-right: 0.75rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+
+    /* Sizing */
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-10 { width: 2.5rem; }
+    .w-11 { width: 2.75rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .w-full { width: 100%; }
+    .flex-1 { flex: 1; }
+
+    /* Text */
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-center { text-align: center; }
+    .text-white { color: #fff; }
+    .text-gray-500 { color: #6B7280; }
+    .text-gray-600 { color: #4B5563; }
+    .text-gray-700 { color: #374151; }
+    .text-gray-800 { color: #1F2937; }
+    .text-blue-600 { color: #2563EB; }
+    .text-green-600 { color: #059669; }
+    .text-purple-600 { color: #7C3AED; }
+    .text-orange-600 { color: #EA580C; }
+    .text-red-500 { color: #EF4444; }
+    .text-red-600 { color: #DC2626; }
+    .text-red-700 { color: #B91C1C; }
+
+    /* Backgrounds */
+    .bg-white { background-color: #fff; }
+    .bg-gray-50 { background-color: #F9FAFB; }
+    .bg-blue-50 { background-color: #EFF6FF; }
+    .bg-blue-600 { background-color: #2563EB; }
+    .bg-blue-700 { background-color: #1D4ED8; }
+    .bg-green-50 { background-color: #F0FDF4; }
+    .bg-green-500 { background-color: #22C55E; }
+    .bg-purple-50 { background-color: #FAF5FF; }
+    .bg-purple-600 { background-color: #9333EA; }
+    .bg-purple-700 { background-color: #7E22CE; }
+    .bg-orange-50 { background-color: #FFF7ED; }
+    .bg-orange-200 { background-color: #FED7AA; }
+    .bg-red-500 { background-color: #EF4444; }
+
+    /* Borders & Rounds */
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid; }
+    .border-gray-200 { border-color: #E5E7EB; }
+    .border-gray-300 { border-color: #D1D5DB; }
+    .border-t { border-top: 1px solid; }
+
+    /* Effects */
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .overflow-hidden { overflow: hidden; }
+
+    /* Transitions */
+    .transition { transition-property: all; transition-duration: 0.2s; }
+    .cursor-pointer { cursor: pointer; }
+    .hover\:bg-gray-100:hover { background-color: #F3F4F6; }
+    .hover\:bg-gray-400:hover { background-color: #9CA3AF; }
+    .hover\:bg-blue-700:hover { background-color: #1D4ED8; }
+    .hover\:bg-purple-700:hover { background-color: #7E22CE; }
+    .hover\:text-red-700:hover { color: #B91C1C; }
+    .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .transform { transform: translate(0, 0); }
+    .hover\:scale-105:hover { transform: scale(1.05); }
+
+    /* Components */
+    button {
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    input[type="text"], input[type="range"] {
+      outline: none;
+    }
+    input[type="text"]:focus {
+      ring: 2px solid #3B82F6;
+    }
+
+    /* Toggle Switches */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+    input[type="checkbox"].sr-only + div {
+      width: 2.75rem;
+      height: 1.5rem;
+      background-color: #D1D5DB;
+      border-radius: 9999px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    input[type="checkbox"].sr-only + div::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 1.25rem;
+      height: 1.25rem;
+      background-color: white;
+      border-radius: 9999px;
+      transition: transform 0.2s;
+    }
+    input[type="checkbox"].sr-only:checked + div {
+      background-color: #2563EB;
+    }
+    input[type="checkbox"].sr-only:checked + div::after {
+      transform: translateX(1.25rem);
+    }
+
+    /* Settings Card */
+    .setting-card {
+      transition: all 0.2s;
+    }
+    .setting-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .setting-card {
+      transition: all 0.2s;
+    }
+    .setting-card:hover {
+      transform: translateY(-2px);
+      shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #e5e7eb;
+      outline: none;
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3b82f6;
+      cursor: pointer;
+    }
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3b82f6;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen p-8">
+  <!-- Header -->
+  <div class="max-w-4xl mx-auto mb-8">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center">
+          <svg class="w-10 h-10 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          TabWhisperer Settings
+        </h1>
+        <p class="text-gray-600 mt-2">Configure smart tab cleanup preferences</p>
+      </div>
+      <button id="saveBtn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition shadow-lg">
+        Save Settings
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Cleanup Detection Settings -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Cleanup Detection
+      </h2>
+
+      <!-- Time Threshold -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Consider tabs unused after:
+          <span id="timeValue" class="text-blue-600 font-bold">2</span> hours
+        </label>
+        <input type="range" id="timeThreshold" class="slider" min="1" max="24" value="2">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>1 hour</span>
+          <span>24 hours</span>
+        </div>
+      </div>
+
+      <!-- Visit Threshold -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Mark as unused if visited less than:
+          <span id="visitValue" class="text-blue-600 font-bold">2</span> times
+        </label>
+        <input type="range" id="visitThreshold" class="slider" min="1" max="10" value="2">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>1 time</span>
+          <span>10 times</span>
+        </div>
+      </div>
+
+      <!-- Enable AI Detection -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">AI Analysis</h3>
+          <p class="text-xs text-gray-600">Use Gemini Nano to detect temporary content</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="enableAI" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+
+      <!-- Enable Type Detection -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg mt-3">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Type Detection</h3>
+          <p class="text-xs text-gray-600">Detect search results, error pages, etc.</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="enableTypeDetection" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- AI Behavior Settings -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+        </svg>
+        AI Behavior
+      </h2>
+      <p class="text-sm text-gray-600 mb-4">Control how AI makes categorization and action decisions</p>
+
+      <!-- AI Aggressiveness -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Action Aggressiveness:
+          <span id="aiAggressivenessLabel" class="text-indigo-600 font-bold">Balanced</span>
+        </label>
+        <input type="range" id="aiAggressiveness" class="slider" min="1" max="3" value="2" step="1">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>Conservative</span>
+          <span>Balanced</span>
+          <span>Aggressive</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-2" id="aiAggressivenessDesc">Balanced approach: Trust AI with safety checks for high-engagement tabs</p>
+      </div>
+
+      <!-- Confidence Threshold -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Minimum Confidence Threshold:
+          <span id="confidenceThresholdValue" class="text-indigo-600 font-bold">60</span>%
+        </label>
+        <input type="range" id="confidenceThreshold" class="slider" min="50" max="90" value="60" step="5">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>50% (More actions)</span>
+          <span>90% (Fewer actions)</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">AI must be this confident before taking non-keep actions</p>
+      </div>
+
+      <!-- Category Preferences -->
+      <div class="mt-6">
+        <h3 class="text-sm font-medium text-gray-800 mb-3">Category Action Preferences</h3>
+        <p class="text-xs text-gray-600 mb-3">Set default action tendencies for each category</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Work -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Work</span>
+            <select id="categoryPrefWork" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Always Keep</option>
+              <option value="ai">Trust AI</option>
+            </select>
+          </div>
+
+          <!-- Study -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Study</span>
+            <select id="categoryPrefStudy" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Always Keep</option>
+              <option value="ai">Trust AI</option>
+            </select>
+          </div>
+
+          <!-- Entertainment -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Entertainment</span>
+            <select id="categoryPrefEntertainment" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Keep</option>
+              <option value="ai" selected>Trust AI</option>
+              <option value="suspend">Prefer Suspend</option>
+            </select>
+          </div>
+
+          <!-- Social -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Social</span>
+            <select id="categoryPrefSocial" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Keep</option>
+              <option value="ai" selected>Trust AI</option>
+              <option value="suspend">Prefer Suspend</option>
+            </select>
+          </div>
+
+          <!-- Shopping -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Shopping</span>
+            <select id="categoryPrefShopping" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Keep</option>
+              <option value="ai" selected>Trust AI</option>
+              <option value="close">Prefer Close</option>
+            </select>
+          </div>
+
+          <!-- News -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">News</span>
+            <select id="categoryPrefNews" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Keep</option>
+              <option value="ai" selected>Trust AI</option>
+              <option value="suspend">Prefer Suspend</option>
+            </select>
+          </div>
+
+          <!-- Research -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Research</span>
+            <select id="categoryPrefResearch" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep" selected>Always Keep</option>
+              <option value="ai">Trust AI</option>
+            </select>
+          </div>
+
+          <!-- Personal -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Personal</span>
+            <select id="categoryPrefPersonal" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep" selected>Always Keep</option>
+              <option value="ai">Trust AI</option>
+            </select>
+          </div>
+
+          <!-- Other -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <span class="text-sm text-gray-700">Other</span>
+            <select id="categoryPrefOther" class="text-sm border-gray-300 rounded px-2 py-1">
+              <option value="keep">Keep</option>
+              <option value="ai" selected>Trust AI</option>
+              <option value="suspend">Prefer Suspend</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Background Categorization Settings -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        Background Categorization
+      </h2>
+      <p class="text-sm text-gray-600 mb-4">Automatically categorize new tabs in the background</p>
+
+      <!-- Enable Background Categorization -->
+      <div class="flex items-center justify-between p-4 bg-purple-50 rounded-lg mb-3">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Enable Background Processing</h3>
+          <p class="text-xs text-gray-600">Automatically categorize tabs as you browse</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="bgEnabled" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+        </label>
+      </div>
+
+      <!-- Batch Delay -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Batch delay (wait before processing):
+          <span id="bgBatchDelayValue" class="text-purple-600 font-bold">2</span>s
+        </label>
+        <input type="range" id="bgBatchDelay" class="slider" min="1" max="10" value="2" step="1">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>1 second</span>
+          <span>10 seconds</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Time to wait after the last tab opens before processing the batch</p>
+      </div>
+
+      <!-- Min Batch Size -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Minimum batch size:
+          <span id="bgMinBatchValue" class="text-purple-600 font-bold">3</span> tabs
+        </label>
+        <input type="range" id="bgMinBatch" class="slider" min="1" max="10" value="3" step="1">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>1 tab</span>
+          <span>10 tabs</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Minimum number of tabs needed before processing starts</p>
+      </div>
+
+      <!-- Max Batch Size -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Maximum batch size:
+          <span id="bgMaxBatchValue" class="text-purple-600 font-bold">10</span> tabs
+        </label>
+        <input type="range" id="bgMaxBatch" class="slider" min="3" max="20" value="10" step="1">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>3 tabs</span>
+          <span>20 tabs</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Maximum tabs to process in one batch</p>
+      </div>
+
+      <!-- Show Notifications -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg mb-3">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Show Notifications</h3>
+          <p class="text-xs text-gray-600">Get notified when categorization completes</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="bgShowNotifications" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+
+      <!-- Min Tabs for Notification -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Minimum tabs for notification:
+          <span id="bgMinTabsNotifyValue" class="text-purple-600 font-bold">3</span> tabs
+        </label>
+        <input type="range" id="bgMinTabsNotify" class="slider" min="1" max="10" value="3" step="1">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>1 tab</span>
+          <span>10 tabs</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Only show notification if processing this many tabs or more</p>
+      </div>
+
+      <!-- Skip Chrome Pages -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg mb-3">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Skip Chrome Internal Pages</h3>
+          <p class="text-xs text-gray-600">Don't process chrome:// and extension pages</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="bgSkipChrome" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+
+      <!-- Skip Incognito -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg mb-3">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Skip Incognito Tabs</h3>
+          <p class="text-xs text-gray-600">Don't process incognito/private tabs</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="bgSkipIncognito" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+
+      <!-- Categorize on Create -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg mb-3">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Process New Tabs</h3>
+          <p class="text-xs text-gray-600">Categorize tabs when they're first created</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="bgCategorizeOnCreate" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+
+      <!-- Categorize on Update -->
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+        <div>
+          <h3 class="text-sm font-medium text-gray-800">Reprocess Updated Tabs</h3>
+          <p class="text-xs text-gray-600">Recategorize when tab URL changes</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="bgCategorizeOnUpdate" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Auto Cleanup Settings -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+        Auto Cleanup
+      </h2>
+      <p class="text-sm text-gray-600 mb-6">Automatically clean up tabs based on rules and patterns</p>
+
+      <!-- Enable Auto Cleanup -->
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+        <div>
+          <p class="text-sm font-medium text-gray-700">Enable Auto Cleanup</p>
+          <p class="text-xs text-gray-600">Automatically monitor and cleanup tabs</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="autoCleanupEnabled" class="sr-only peer">
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
+        </label>
+      </div>
+
+      <!-- Time-Based Rules -->
+      <div class="mb-6">
+        <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+          <span class="text-blue-600 mr-2">⏰</span>
+          Time-Based Rules
+        </h3>
+
+        <!-- Auto Close Hours -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-sm text-gray-700">Auto-close tabs older than:</label>
+            <span class="text-sm font-semibold text-blue-600"><span id="autoCloseHoursValue">24</span> hours</span>
+          </div>
+          <input type="range" id="autoCloseHours" min="0" max="72" value="24" step="1" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+          <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>Never</span>
+            <span>24h</span>
+            <span>72h</span>
+          </div>
+        </div>
+
+        <!-- Auto Suspend Minutes -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-sm text-gray-700">Auto-suspend inactive tabs after:</label>
+            <span class="text-sm font-semibold text-purple-600"><span id="autoSuspendMinutesValue">30</span> minutes</span>
+          </div>
+          <input type="range" id="autoSuspendMinutes" min="0" max="120" value="30" step="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+          <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>Never</span>
+            <span>60m</span>
+            <span>120m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Type Rules -->
+      <div class="mb-6">
+        <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+          <span class="text-green-600 mr-2">🔍</span>
+          Tab Type Rules
+        </h3>
+        <div class="space-y-3">
+          <!-- Search Results -->
+          <div class="p-3 bg-gray-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center">
+                <input type="checkbox" id="typeSearchEnabled" class="mr-2" checked>
+                <label class="text-sm font-medium text-gray-700">Search Results</label>
+              </div>
+              <select id="typeSearchAction" class="text-xs px-2 py-1 border border-gray-300 rounded">
+                <option value="close">Close</option>
+                <option value="suspend">Suspend</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between ml-6">
+              <span class="text-xs text-gray-600">After</span>
+              <input type="number" id="typeSearchMinutes" min="5" max="480" value="60" class="w-16 text-xs px-2 py-1 border border-gray-300 rounded">
+              <span class="text-xs text-gray-600">minutes</span>
+            </div>
+          </div>
+
+          <!-- Translators -->
+          <div class="p-3 bg-gray-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center">
+                <input type="checkbox" id="typeTranslatorEnabled" class="mr-2" checked>
+                <label class="text-sm font-medium text-gray-700">Translators</label>
+              </div>
+              <select id="typeTranslatorAction" class="text-xs px-2 py-1 border border-gray-300 rounded">
+                <option value="close">Close</option>
+                <option value="suspend">Suspend</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between ml-6">
+              <span class="text-xs text-gray-600">After</span>
+              <input type="number" id="typeTranslatorMinutes" min="5" max="480" value="30" class="w-16 text-xs px-2 py-1 border border-gray-300 rounded">
+              <span class="text-xs text-gray-600">minutes</span>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="p-3 bg-gray-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center">
+                <input type="checkbox" id="typeSocialEnabled" class="mr-2" checked>
+                <label class="text-sm font-medium text-gray-700">Social Media</label>
+              </div>
+              <select id="typeSocialAction" class="text-xs px-2 py-1 border border-gray-300 rounded">
+                <option value="close">Close</option>
+                <option value="suspend" selected>Suspend</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between ml-6">
+              <span class="text-xs text-gray-600">After</span>
+              <input type="number" id="typeSocialMinutes" min="5" max="480" value="15" class="w-16 text-xs px-2 py-1 border border-gray-300 rounded">
+              <span class="text-xs text-gray-600">minutes</span>
+            </div>
+          </div>
+
+          <!-- Video/Entertainment -->
+          <div class="p-3 bg-gray-50 rounded-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center">
+                <input type="checkbox" id="typeVideoEnabled" class="mr-2" checked>
+                <label class="text-sm font-medium text-gray-700">Video/Entertainment</label>
+              </div>
+              <select id="typeVideoAction" class="text-xs px-2 py-1 border border-gray-300 rounded">
+                <option value="close">Close</option>
+                <option value="suspend" selected>Suspend</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between ml-6">
+              <span class="text-xs text-gray-600">After</span>
+              <input type="number" id="typeVideoMinutes" min="5" max="480" value="60" class="w-16 text-xs px-2 py-1 border border-gray-300 rounded">
+              <span class="text-xs text-gray-600">minutes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scheduled Cleanup -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center">
+            <span class="text-purple-600 mr-2">📅</span>
+            <h3 class="text-sm font-semibold text-gray-700">Scheduled Cleanup</h3>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="scheduledCleanupEnabled" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-gray-600">Frequency</label>
+            <select id="scheduledCleanupFrequency" class="w-full mt-1 text-sm px-3 py-2 border border-gray-300 rounded">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-600">Time</label>
+            <input type="time" id="scheduledCleanupTime" value="17:00" class="w-full mt-1 text-sm px-3 py-2 border border-gray-300 rounded">
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Options -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-700">Show Notifications</p>
+            <p class="text-xs text-gray-600">Get notified when cleanup is ready</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="autoCleanupNotifications" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-700">Exempt Pinned Tabs</p>
+            <p class="text-xs text-gray-600">Never clean up pinned tabs</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="autoCleanupExemptPinned" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-700">Exempt Audible Tabs</p>
+            <p class="text-xs text-gray-600">Never clean up tabs playing audio</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="autoCleanupExemptAudible" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Exemptions -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        Protected Categories
+      </h2>
+      <p class="text-sm text-gray-600 mb-4">Never clean tabs from these categories</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+          <input type="checkbox" class="category-checkbox" data-category="Work" checked>
+          <span class="ml-2 text-sm">💼 Work</span>
+        </label>
+        <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+          <input type="checkbox" class="category-checkbox" data-category="Study" checked>
+          <span class="ml-2 text-sm">📚 Study</span>
+        </label>
+        <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+          <input type="checkbox" class="category-checkbox" data-category="Research">
+          <span class="ml-2 text-sm">🔬 Research</span>
+        </label>
+        <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+          <input type="checkbox" class="category-checkbox" data-category="Personal">
+          <span class="ml-2 text-sm">👤 Personal</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Domain Whitelist -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+        </svg>
+        Protected Domains
+      </h2>
+      <p class="text-sm text-gray-600 mb-4">Domains to never clean (e.g., gmail.com, notion.so)</p>
+
+      <div class="flex space-x-2 mb-3">
+        <input type="text" id="domainInput" placeholder="example.com" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        <button id="addDomainBtn" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+          Add
+        </button>
+      </div>
+
+      <div id="domainList" class="space-y-2">
+        <!-- Domains will be added here -->
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="bg-white rounded-lg shadow-md p-6 setting-card">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+        Statistics
+      </h2>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div class="text-center p-4 bg-blue-50 rounded-lg">
+          <p class="text-2xl font-bold text-blue-600" id="statTrackedTabs">0</p>
+          <p class="text-xs text-gray-600">Tracked Tabs</p>
+        </div>
+        <div class="text-center p-4 bg-green-50 rounded-lg">
+          <p class="text-2xl font-bold text-green-600" id="statAvgViews">0</p>
+          <p class="text-xs text-gray-600">Avg Views</p>
+        </div>
+        <div class="text-center p-4 bg-purple-50 rounded-lg">
+          <p class="text-2xl font-bold text-purple-600" id="statOldestTab">N/A</p>
+          <p class="text-xs text-gray-600">Oldest Tab</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-between items-center">
+      <button id="resetBtn" class="text-red-600 hover:text-red-700 font-medium">
+        Reset to Defaults
+      </button>
+      <div class="text-sm text-gray-500">
+        Changes are saved automatically
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Success Toast -->
+  <div id="toast" class="hidden fixed bottom-8 right-8 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
+    Settings saved successfully!
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

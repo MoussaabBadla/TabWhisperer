@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabWhisperer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-container">
+      <div class="logo">
+        <span class="logo-text">TW</span>
+      </div>
+      <div>
+        <h1 class="header-title">TabWhisperer</h1>
+        <p class="header-subtitle">AI-Powered Tab Management</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode" role="switch" aria-checked="false"></button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+        <span>···</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <span class="stat-value" id="totalTabs">0</span>
+        <span class="stat-label">Tabs</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value" id="categoriesCount">0</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value" id="duplicatesCount">0</span>
+        <span class="stat-label">Duplicates</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+      <button id="whisperBtn" class="btn btn-primary flex-1" aria-label="Analyze all tabs">
+        Analyze Tabs
+      </button>
+      <button id="groupTabsBtn" class="btn btn-secondary flex-1" aria-label="Group tabs by category">
+        Group Tabs
+      </button>
+    </div>
+
+    <div class="action-bar">
+      <button id="closeDuplicatesBtn" class="btn btn-secondary flex-1" aria-label="Close duplicate tabs">
+        Close Duplicates
+      </button>
+      <button id="smartCleanBtn" class="btn btn-secondary flex-1" aria-label="Smart cleanup">
+        Smart Cleanup
+      </button>
+      <button id="ungroupTabsBtn" class="btn btn-secondary flex-1" aria-label="Ungroup all tabs">
+        Ungroup All
+      </button>
+    </div>
+
+    <!-- Research Assistant Action Bar -->
+    <div class="action-bar research-actions">
+      <button id="generateReportBtn" class="btn btn-ai flex-1" aria-label="Generate AI research report">
+        📊 Research Report
+      </button>
+      <button id="askTabsBtn" class="btn btn-ai flex-1" aria-label="Ask questions about your tabs">
+        💬 Ask About Tabs
+      </button>
+      <button id="recentlyClosedBtn" class="btn btn-secondary flex-1" aria-label="View recently closed tabs">
+        🕐 Recently Closed
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingContainer" class="loading-container hidden">
+      <div class="loading-content">
+        <!-- AI Brain Animation -->
+        <div class="loading-icon">
+          <div class="ai-brain">
+            <div class="brain-core">AI</div>
+            <div class="pulse-ring pulse-1"></div>
+            <div class="pulse-ring pulse-2"></div>
+            <div class="pulse-ring pulse-3"></div>
+          </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="loading-progress">
+          <div class="progress-header">
+            <span class="progress-percentage" id="loadingPercentage">0%</span>
+            <span class="progress-count" id="loadingCount">0 / 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-shimmer"></div>
+          </div>
+        </div>
+
+        <!-- Status Messages -->
+        <p class="loading-status" id="loadingStatus">Initializing AI...</p>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-state-icon">📭</div>
+      <h2 class="empty-state-title">No Analysis Yet</h2>
+      <p class="empty-state-description">Click "Analyze Tabs" to let AI organize and categorize your open tabs</p>
+    </div>
+
+    <!-- Categories Container -->
+    <div id="categoriesContainer" class="categories-container hidden">
+      <!-- Categories will be dynamically inserted here -->
+    </div>
+
+  </main>
+
+  <!-- Modal for tab details -->
+  <div id="modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Tab Details</h2>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Modal content will be inserted here -->
+      </div>
+      <div class="modal-footer">
+        <button id="modalClose" class="btn btn-secondary flex-1">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Cleanup Preview Modal -->
+  <div id="smartCleanupModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cleanupModalTitle">
+    <div class="modal cleanup-modal">
+      <div class="modal-header">
+        <h2 id="cleanupModalTitle" class="modal-title">Smart Cleanup Preview</h2>
+        <button id="cleanupModalClose" class="modal-close-btn" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="cleanup-summary-wrapper">
+        <div class="cleanup-summary">
+          <div class="summary-stat">
+            <span class="stat-label">TO CLOSE:</span>
+            <span class="stat-value stat-close" id="cleanupCloseTotal">0</span>
+          </div>
+          <div class="summary-stat">
+            <span class="stat-label">TO SUSPEND:</span>
+            <span class="stat-value stat-suspend" id="cleanupSuspendTotal">0</span>
+          </div>
+          <div class="summary-stat">
+            <span class="stat-label">MEMORY:</span>
+            <span class="stat-value" id="cleanupMemorySavings">~0 MB</span>
+          </div>
+        </div>
+        <div class="cleanup-actions-column">
+          <button id="cleanupConfirm" class="btn btn-danger btn-action">
+            Close <span id="cleanupCloseCount">0</span>
+          </button>
+          <button id="cleanupSuspendBtn" class="btn btn-warning btn-action" style="display: none;">
+            Suspend <span id="cleanupSuspendCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body cleanup-modal-body" id="cleanupModalBody">
+        <!-- Close Tabs Section -->
+        <div class="cleanup-category" id="closeSection" style="display: none;">
+          <div class="category-header">
+            <h3 class="category-title">🗑️ Close Tabs</h3>
+            <span class="category-count" id="closeCount">0</span>
+          </div>
+          <div class="cleanup-tabs-list" id="closeList">
+            <!-- Close tabs will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Suspend Tabs Section -->
+        <div class="cleanup-category" id="suspendSection" style="display: none;">
+          <div class="category-header">
+            <h3 class="category-title">💤 Suspend Tabs</h3>
+            <span class="category-count" id="suspendCount">0</span>
+          </div>
+          <div class="cleanup-tabs-list" id="suspendList">
+            <!-- Suspend tabs will be inserted here -->
+          </div>
+        </div>
+
+        <div id="cleanupEmptyState" class="cleanup-empty-state" style="display: none;">
+          <p>No tabs recommended for cleanup!</p>
+          <p class="cleanup-empty-detail">All your tabs are marked to keep.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer cleanup-footer">
+        <button id="cleanupSelectAll" class="btn btn-text">Select All</button>
+        <button id="cleanupCancel" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Detail Popup (Click to view full summary) -->
+  <div id="summaryDetailPopup" class="summary-popup" style="display: none;">
+    <div class="summary-popup-content">
+      <div class="summary-popup-header">
+        <h3>AI Summary</h3>
+        <button id="summaryPopupClose" class="summary-popup-close" aria-label="Close">×</button>
+      </div>
+      <div class="summary-popup-body">
+        <p id="summaryPopupText"></p>
+      </div>
+      <div class="summary-popup-footer">
+        <button id="summaryPopupCopy" class="btn btn-secondary btn-sm">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Streaming Summarization Modal -->
+  <div id="summaryStreamModal" class="modal" style="display: none;">
+    <div class="modal-content summary-modal-content">
+      <div class="modal-header summary-modal-header">
+        <div class="summary-header-left">
+          <svg class="summary-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <div>
+            <h2 class="summary-modal-title" id="summaryModalTabTitle">Generating Summary...</h2>
+            <p class="summary-modal-subtitle" id="summaryModalStatus">AI is analyzing the page content</p>
+          </div>
+        </div>
+        <button id="summaryModalClose" class="modal-close" aria-label="Close">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body summary-modal-body">
+        <!-- Tab Info -->
+        <div class="summary-tab-info">
+          <img id="summaryTabFavicon" class="summary-favicon" src="" alt="">
+          <div class="summary-tab-details">
+            <div class="summary-tab-title" id="summaryTabTitle"></div>
+            <div class="summary-tab-url" id="summaryTabUrl"></div>
+          </div>
+        </div>
+
+        <!-- Summary Content -->
+        <div class="summary-content-wrapper">
+          <div class="summary-label">
+            <svg class="summary-label-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span>AI-Generated Summary</span>
+          </div>
+          <div id="summaryContent" class="summary-text">
+            <div class="summary-loading">
+              <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer summary-modal-footer">
+        <button id="summaryCopy" class="btn btn-secondary" disabled>
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Copy Summary
+        </button>
+        <button id="summaryDone" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recently Closed Tabs Modal -->
+  <div id="recentlyClosedModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="recentlyClosedTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="recentlyClosedTitle" class="modal-title">🕐 Recently Closed Tabs</h2>
+        <button id="recentlyClosedClose" class="modal-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="recentlyClosedBody">
+        <div id="recentlyClosedEmpty" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">📭</div>
+          <p class="empty-state-title">No Recently Closed Tabs</p>
+          <p class="empty-state-description">Tabs you close will appear here for quick restoration</p>
+        </div>
+        <div id="recentlyClosedList" class="recently-closed-list">
+          <!-- Recently closed tabs will be inserted here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research Report Modal -->
+  <div id="researchReportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal research-modal">
+      <div class="modal-header research-header">
+        <h2 id="reportModalTitle" class="modal-title">📊 AI Research Report</h2>
+        <button id="reportModalClose" class="modal-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body research-body" id="researchReportBody">
+        <div class="report-loading" id="reportLoading">
+          <div class="loading-icon">
+            <div class="ai-brain">
+              <div class="brain-core">AI</div>
+              <div class="pulse-ring pulse-1"></div>
+              <div class="pulse-ring pulse-2"></div>
+              <div class="pulse-ring pulse-3"></div>
+            </div>
+          </div>
+          <p class="loading-status">Analyzing your research context...</p>
+        </div>
+        <div id="reportContent" class="report-content" style="display: none;">
+          <!-- Generated report will be inserted here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="reportCopy" class="btn btn-secondary">📋 Copy Report</button>
+        <button id="reportSave" class="btn btn-secondary">💾 Save to Knowledge Base</button>
+        <button id="reportClose" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask About Tabs Chat Modal -->
+  <div id="chatModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle">
+    <div class="modal chat-modal">
+      <div class="modal-header chat-header">
+        <h2 id="chatModalTitle" class="modal-title">💬 Ask About Tabs</h2>
+        <button id="chatModalClose" class="modal-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body chat-body" id="chatBody">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-welcome">
+            <div class="chat-welcome-icon">💡</div>
+            <p><strong>Try asking:</strong></p>
+            <ul>
+              <li>"Summarize my shopping tabs"</li>
+              <li>"Which tabs are about JavaScript?"</li>
+              <li>"How many tabs do I have?"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer chat-footer">
+        <div class="chat-input-wrapper">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Ask anything... (Ctrl+Shift+K: clear cache)" autocomplete="off" />
+          <button id="chatSend" class="btn btn-primary chat-send-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
